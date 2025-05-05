@@ -1,5 +1,5 @@
-### **Cloning this source and build environment**:
-- There is a [custom `repo` manifest](https://github.com/chickendrop89/device_xiaomi_unified-kernel/blob/readme/chickernel.xml) in this branch root directory, Download it, and move it into some directory.
+### **Cloning the source and build environment manually**:
+- There is a [custom `repo` manifest](https://github.com/chickendrop89/device_xiaomi_unified-kernel/blob/readme/chickernel.xml) in the [readme](https://github.com/chickendrop89/device_xiaomi_unified-kernel/tree/readme) branch root directory, Download it, and move it into some directory.
 - After that, (expecting the manifest is in the current directory) execute these commands
 ```shell
 repo init -u https://android.googlesource.com/kernel/manifest -m $(pwd)/chickernel.xml
@@ -7,13 +7,13 @@ repo sync --fetch-submodules
 ```
 
 ### **Building this source**:
-- You can either use `bazel`, `build.sh (deprecated)` or `CI/CD` to build this kernel.
+- You can either use `kleaf (bazel)`, `build.sh (deprecated)` or `CI/CD` to build this kernel.
 - https://source.android.com/docs/setup/build/building-kernels#building
 
 <details>
-  <summary><b>💚 Building using bazel</b></summary>
+  <summary><b>💚 Building using kleaf (bazel)</b></summary>
 
-  ### **Building using bazel**
+  ### **Building using kleaf**
 
   ```shell
   # --config=fast speeds up the build
@@ -21,7 +21,7 @@ repo sync --fetch-submodules
   ```
   - After building, the artifacts can be found somewhere at `bazel-out`
   
-  ### **Bazel accepts these configurations:**
+  ### **Kleaf accepts these configurations:**
   - `chickernel`
   - `chickernel_ksun`
   - `chickernel_ksun_susfs`
