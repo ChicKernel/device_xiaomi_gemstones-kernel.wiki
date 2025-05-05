@@ -1,4 +1,3 @@
-# 🏗️ Build notes:
 ### **Cloning this source and build environment**:
 - There is a [custom `repo` manifest](https://github.com/chickendrop89/device_xiaomi_unified-kernel/blob/readme/chickernel.xml) in this branch root directory, Download it, and move it into some directory.
 - After that, (expecting the manifest is in the current directory) execute these commands
