@@ -1,14 +1,19 @@
-### **Cloning the source and build environment manually**:
+## **Building this source**:
+- You can either use `CI/CD`, `kleaf (bazel)`, or `build.sh (deprecated)` to build this kernel.
+- https://source.android.com/docs/setup/build/building-kernels#building
+
+#### **Building using CI/CD (Actions)**
+- GitHub actions can be used to automatically build the kernel with all of it's configurations
+- It can also be used to build other common kernels, provided the same build structure
+- [chickendrop89/ack-build-workflow](https://github.com/chickendrop89/ack-build-workflow)
+
+#### **Cloning the source, and build environment manually**:
 - There is a [custom `repo` manifest](https://github.com/chickendrop89/device_xiaomi_unified-kernel/blob/readme/chickernel.xml) in the [readme](https://github.com/chickendrop89/device_xiaomi_unified-kernel/tree/readme) branch root directory, Download it, and move it into some directory.
 - After that, (expecting the manifest is in the current directory) execute these commands
 ```shell
 repo init -u https://android.googlesource.com/kernel/manifest -m $(pwd)/chickernel.xml
 repo sync --fetch-submodules
 ```
-
-### **Building this source**:
-- You can either use `kleaf (bazel)`, `build.sh (deprecated)` or `CI/CD` to build this kernel.
-- https://source.android.com/docs/setup/build/building-kernels#building
 
 <details>
   <summary><b>💚 Building using kleaf (bazel)</b></summary>
@@ -47,15 +52,6 @@ repo sync --fetch-submodules
   - `build.config.gki.aarch64.chickernel.ksun.susfs`
 
 </details>
-<details>
-  <summary><b>🖥️ Building using CI/CD</b></summary>
-
-  ### **Building using CI/CD (Actions)**
-  - GitHub actions can be used to automatically build the kernel with all of it's configurations
-  - Please star this repo, if you find it interesting!
-  - [chickendrop89/ack-build-workflow](https://github.com/chickendrop89/ack-build-workflow)
-
-</details>
 
 ------
 
@@ -89,3 +85,6 @@ I do it someway like this:
 1. First, [i revert previous implementation commit](https://github.com/chickendrop89/device_xiaomi_unified-kernel/commit/07f7d604fb4695e0735f0ab3e88e6ed57a90adf3)
 2. I merge the directories from `kernel_patches/` to my tree
 3. I apply the patch: `git apply *.patch --reject --whitespace=fix`
+
+### **Notice**
+- I am also new to building GKI kernels, feel free to leave any feedback, or open issue if you have any problems. Thanks
