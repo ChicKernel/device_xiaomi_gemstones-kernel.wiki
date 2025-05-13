@@ -18,7 +18,7 @@ repo sync --fetch-submodules
 <details>
   <summary><b>💚 Building using kleaf (bazel)</b></summary>
 
-  ### **Building using kleaf**
+  #### **Building using kleaf**
 
   ```shell
   # --config=fast speeds up the build
@@ -26,7 +26,7 @@ repo sync --fetch-submodules
   ```
   - After building, the artifacts can be found somewhere at `bazel-out`
   
-  ### **Kleaf accepts these configurations:**
+  **Kleaf accepts these configurations:**
   - `chickernel`
   - `chickernel_ksun`
   - `chickernel_ksun_susfs`
@@ -35,7 +35,7 @@ repo sync --fetch-submodules
 <details>
   <summary><b>📜 Building using build script</b></summary>
 
-  ### **Building using build script**
+  #### **Building using build script**
 
   ```shell
   BUILD_CONFIG=common/<build config>
@@ -46,7 +46,7 @@ repo sync --fetch-submodules
   ``` 
   - After building, the artifacts can be found at `out/dist/android13-5.15`
   
-  ### **Build script accepts these configurations:**
+  **Build script accepts these configurations:**
   - `build.config.gki.aarch64.chickernel`
   - `build.config.gki.aarch64.chickernel.ksun`
   - `build.config.gki.aarch64.chickernel.ksun.susfs`
