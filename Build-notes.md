@@ -1,21 +1,3 @@
-## **Forking**
-When forking this repo, **unselect this option!**
-```
-[x] Copy the "readme" branch only
-```
-
-Then, later in the cloning step (if following the guide and building manually). Edit these lines in the downloaded `chickernel.xml`:
-```xml
-<remote name="common-repo" fetch="(YOUR GITHUB USER URL)"/>  
-```
-
-And if you entered a different repository name, or changed branch name. Edit this line as well:
-```xml
-<project path="common" name="(YOUR FORK NAME)" remote="common-repo" revision="(YOUR FORK BRANCH)" >
-  <linkfile src="." dest=".source_date_epoch_dir" />
-</project>
-```
-
 ## **Building this source**:
 - You can either use `CI/CD`, `kleaf (bazel)`, or `build.sh (deprecated)` to build this kernel.
 - https://source.android.com/docs/setup/build/building-kernels#building
@@ -27,7 +9,8 @@ And if you entered a different repository name, or changed branch name. Edit thi
 
 #### **Cloning the source, and build environment manually**:
 - There is a [custom `repo` manifest](https://github.com/chickendrop89/device_xiaomi_unified-kernel/blob/readme/chickernel.xml) in the [readme](https://github.com/chickendrop89/device_xiaomi_unified-kernel/tree/readme) branch root directory, Download it, and move it into some directory.
-- After that, (expecting the manifest is in the current directory) execute these commands
+- If you are planning to build a custom source, follow the steps in [#Forking](https://github.com/chickendrop89/device_xiaomi_unified-kernel/wiki/Build-notes#forking) before the last step here
+- Expecting the manifest is in the current directory, execute these commands
 ```shell
 repo init -u https://android.googlesource.com/kernel/manifest -m $(pwd)/chickernel.xml
 repo sync --fetch-submodules
@@ -72,6 +55,24 @@ repo sync --fetch-submodules
 </details>
 
 ------
+
+### **Forking**
+When forking this repo, **unselect this option!**
+```
+[x] Copy the "readme" branch only
+```
+
+Then, later in the cloning step (if following the guide and building manually). Edit these lines in the downloaded `chickernel.xml`:
+```xml
+<remote name="common-repo" fetch="(YOUR GITHUB USER URL)"/>  
+```
+
+And if you entered a different repository name, or changed branch name. Edit this line as well:
+```xml
+<project path="common" name="(YOUR FORK NAME)" remote="common-repo" revision="(YOUR FORK BRANCH)" >
+  <linkfile src="." dest=".source_date_epoch_dir" />
+</project>
+```
 
 ### **Upstreaming the source:**
 - Example: upstreaming the kernel to latest ACK LTS
