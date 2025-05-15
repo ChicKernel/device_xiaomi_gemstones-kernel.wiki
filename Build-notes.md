@@ -1,3 +1,21 @@
+## **Forking**
+When forking this repo, **unselect this option!**
+```
+[x] Copy the "readme" branch only
+```
+
+Then, later in the cloning step (if following the guide and building manually). Edit these lines in the downloaded `chickernel.xml`:
+```xml
+<remote name="common-repo" fetch="(YOUR GITHUB USER URL)"/>  
+```
+
+And if you entered a different repository name, or changed branch name. Edit this line as well:
+```xml
+<project path="common" name="(YOUR FORK NAME)" remote="common-repo" revision="(YOUR FORK BRANCH)" >
+  <linkfile src="." dest=".source_date_epoch_dir" />
+</project>
+```
+
 ## **Building this source**:
 - You can either use `CI/CD`, `kleaf (bazel)`, or `build.sh (deprecated)` to build this kernel.
 - https://source.android.com/docs/setup/build/building-kernels#building
