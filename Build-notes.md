@@ -87,7 +87,6 @@ git merge ack/android13-5.15-lts
 ### **Upstreaming KernelSU Next:**
 - Example: change directory to your source, and run:
 ```shell
-# If managed by 'git'
 git submodule update --init --remote
 ```
 
