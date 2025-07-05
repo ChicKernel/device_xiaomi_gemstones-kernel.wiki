@@ -8,8 +8,8 @@
 - [chickendrop89/ack-build-workflow](https://github.com/chickendrop89/ack-build-workflow)
 
 #### **Cloning the source, and build environment manually**:
-- There is a [custom `repo` manifest](https://github.com/chickendrop89/device_xiaomi_unified-kernel/blob/readme/chickernel.xml) in the [readme](https://github.com/chickendrop89/device_xiaomi_unified-kernel/tree/readme) branch root directory, Download it, and move it into some directory.
-- If you are planning to build a custom source, follow the steps in [#Forking](https://github.com/chickendrop89/device_xiaomi_unified-kernel/wiki/Build-notes#forking) before the last step here
+- There is a [custom `repo` manifest](https://github.com/chickendrop89/device_xiaomi_gemstones-kernel/blob/readme/chickernel.xml) in the [readme](https://github.com/chickendrop89/device_xiaomi_gemstones-kernel/tree/readme) branch root directory, Download it, and move it into some directory.
+- If you are planning to build a custom source, follow the steps in [#Forking](https://github.com/chickendrop89/device_xiaomi_gemstones-kernel/wiki/Build-notes#forking) before the last step here
 - Expecting the manifest is in the current directory, execute these commands
 ```shell
 repo init -u https://android.googlesource.com/kernel/manifest -m $(pwd)/chickernel.xml
@@ -96,7 +96,7 @@ git submodule update --init --remote
 and after you do the 1st step mentioned below, do everything as according the guide in it's [README](https://gitlab.com/simonpunk/susfs4ksu/-/blob/gki-android13-5.15/README.md)
 
 I do it someway like this:
-1. First, [i revert previous implementation commit](https://github.com/chickendrop89/device_xiaomi_unified-kernel/commit/07f7d604fb4695e0735f0ab3e88e6ed57a90adf3)
+1. First, [i revert previous implementation commit](https://github.com/chickendrop89/device_xiaomi_gemstones-kernel/commit/07f7d604fb4695e0735f0ab3e88e6ed57a90adf3)
 2. I merge the directories from `kernel_patches/` to my tree
 3. I apply the patch: `git apply *.patch --reject --whitespace=fix`
 
